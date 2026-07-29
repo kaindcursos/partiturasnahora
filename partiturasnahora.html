@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PartiturasNaHora | Seu Acervo Musical</title>
+    <style>
+        :root {
+            --bg-principal: #110f0e;
+            --bg-card: #2d251e;
+            --borda-detalhe: #4e342e;
+            --cor-destaque: #ffcc00;
+            --cor-texto: #ffffff;
+            --cor-subtexto: #d7ccc8;
+            --cor-bloqueio: #d32f2f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1b18 0%, var(--bg-principal) 100%);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Cabeçalho com o Logo */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(45, 37, 30, 0.5);
+            border-bottom: 3px solid var(--borda-detalhe);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .logo-container {
+            margin-bottom: 15px;
+        }
+
+        .logo-site {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-site:hover {
+            transform: scale(1.02);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--cor-destaque);
+            margin: 10px 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--cor-subtexto);
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Painel de Controle do Usuário e Créditos */
+        .painel-usuario {
+            max-width: 1000px;
+            margin: 30px auto 10px auto;
+            background: var(--bg-card);
+            border: 2px solid var(--borda-detalhe);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .info-creditos {
+            font-size: 1.1rem;
+        }
+
+        .info-creditos strong {
+            color: var(--cor-destaque);
+            font-size: 1.3rem;
+        }
+
+        /* Container do Botão do PagBank */
+        .container-pagamento {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .label-pagamento {
+            font-size: 0.8rem;
+            color: var(--cor-subtexto);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .botao-pagbank-link {
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .botao-pagbank-link:hover {
+            transform: scale(1.05);
+        }
+
+        .botao-pagbank-link img {
+            border: none;
+            display: block;
+        }
+
+        /* Menu de Letras do Alfabeto */
+        .alfabeto-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+        }
+
+        .letra-btn {
+            background: #3e2723;
+            border: 1px solid var(--borda-detalhe);
+            color: var(--cor-subtexto);
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letra-btn:hover {
+            border-color: var(--cor-destaque);
+            color: var(--cor-destaque);
+        }
+
+        .letra-btn.ativa {
+            background: var(--cor-destaque);
+            color: #3e2723;
+            border-color: var(--cor-destaque);
+        }
+
+        /* Seção de Exibição das Partituras */
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 300px;
+        }
+
+        .titulo-letra-selecionada {
+            color: var(--cor-destaque);
+            border-bottom: 2px solid var(--borda-detalhe);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .grid-partituras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card-partitura {
+            background: var(--bg-card);
+            border: 1px solid var(--borda-detalhe);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .card-partitura:hover {
+            transform: translateY(-3px);
+            border-color: var(--cor-destaque);
+        }
+
+        .card-partitura h3 {
+            margin: 0 0 5px 0;
+            color: var(--cor-texto);
+            font-size: 1.2rem;
+        }
+
+        .card-partitura p {
+            margin: 0 0 15px 0;
+            color: var(--cor-subtexto);
+            font-size: 0.9rem;
+        }
+
+        .btn-download {
+            background: transparent;
+            border: 2px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-download:hover {
+            background: var(--cor-destaque);
+            color: #3e2723;
+        }
+
+        .btn-download.bloqueado {
+            border-color: var(--cor-bloqueio);
+            color: var(--cor-bloqueio);
+            background: rgba(211, 47, 47, 0.1);
+            cursor: not-allowed;
+        }
+
+        .btn-download.bloqueado:hover {
+            background: rgba(211, 47, 47, 0.2);
+            color: var(--cor-bloqueio);
+        }
+
+        .sem-musica {
+            color: var(--cor-subtexto);
+            font-style: italic;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--borda-detalhe);
+            color: var(--cor-subtexto);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho com Imagem Integrada -->
+    <header>
+        <div class="logo-container">
+            <img src="logopartiturasnahorasite.jpg" alt="Logo PartiturasNaHora" class="logo-site">
+        </div>
+        <h1>partiturasnahora</h1>
+        <p>A partitura que você precisa, no momento em que você toca.</p>
+    </header>
+
+    <!-- Painel de Gerenciamento de Créditos com Botão Oficial PagBank -->
+    <div class="painel-usuario">
+        <div class="info-creditos">
+            Status do Usuário: <strong>Cadastrado</strong> | 
+            Partituras Disponíveis no seu Pacote: <strong id="contador-creditos">5</strong>
+        </div>
+        <div class="container-pagamento">
+            <span class="label-pagamento">Adquirir / Renovar Pacote:</span>
+            <!-- INICIO DO BOTAO PAGBANK -->
+            <a href="https://pag.ae/81ZaGsx9o/button" target="_blank" title="Pagar com PagBank" class="botao-pagbank-link">
+                <img src="https://assets.pagseguro.com.br/ps-integration-assets/botoes/pagamentos/205x30-pagar-laranja.gif" alt="Pague com PagBank - é rápido, grátis e seguro!" />
+            </a>
+            <!-- FIM DO BOTAO PAGBANK -->
+        </div>
+    </div>
+
+    <!-- Menu de Navegação Alfabética -->
+    <div class="alfabeto-container" id="alfabeto-menu"></div>
+
+    <!-- Área de Exibição de Conteúdo -->
+    <main>
+        <div class="titulo-letra-selecionada">Letra <span id="letra-atual">A</span></div>
+        <div class="grid-partituras" id="container-partituras">
+            <!-- Inserido dinamicamente via JS -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 partiturasnahora. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // BANCO DE DADOS DAS MUSICAS (JEITO FÁCIL):
+        // Mantenha os arquivos na subpasta "arquivos/" para organização ideal.
+        // =========================================================================
+        const bancoPartituras = {
+            'A': [
+                { titulo: "Asa Branca", autor: "Luiz Gonzaga", arquivo: "arquivos/asa_branca_por_numero_didatica.pdf" },
+                { titulo: "Always Remember Us This way", autor: "Lady Gaga", arquivo: "arquivos/always_remember_us_this_way_piano.pdf" },{ titulo: "Alivio", autor: "Jessé Aguiar", arquivo: "alivio.pdf" },
+                { titulo: "Ave Maria", autor: "Franz Schubert", arquivo: "arquivos/ave_maria_franz_schubert_melodia_cifras.pdf" },
+                { titulo: "A voz de Maria - La voce de Maria", autor: "Roberta Torresi, Paolo Bisonni", arquivo: "arquivos/a_voz_de_maria_la_voce_de_maria.pdf" }
+            ],
+
+            'B': [
+                { titulo: "Bate Bate Coração", autor: "Dominguinhos", arquivo: "arquivos/bate_bate.pdf" },
+                { titulo: "Beat It", autor: "Michael Jackson", arquivo: "arquivos/beat_it.pdf" },
+                { titulo: "Bate o sino", autor: "James Lord Pierpont", arquivo: "arquivos/bate_o-sino_natal_piano.pdf" },
+            { titulo: "Bondade de Deus", autor: "Isaias Saad", arquivo: "arquivos/bondadededeus.pdf" },
+            ],
+
+
+            'C': [
+                { titulo: "Chuva de Graças", autor: "Julio César dos Santos\Eros Biondini", arquivo: "arquivos/chuvadegracas.pdf" },
+                { titulo: "Chega de Saudade", autor: "Tom Jobim", arquivo: "arquivos/chega_saudade.pdf" }
+            ],
+
+            'D': [
+                { titulo: "Dias melhores", autor: "Jota Quest", arquivo: "arquivos/dias_melhores.pdf" }, { titulo: "Dare to Be", autor: "Andrea Bocelli", arquivo: "arquivos/dare_to_be.pdf" }, { titulo: "Die with a smile - morra com um sorriso", autor: "Bruno Mars  Lady Gaga", arquivo: "arquivos/die_with_a_smile.pdf" }
+
+            ],
+
+            'E': [{ titulo: "Enquanto o sol brilhar", autor: "Cecilio Nena/João Carreiro/Lalo Prado", arquivo: "arquivos/enqanto_sol_brilhar.pdf" }, { titulo: "Estou aqui", autor: "Rick Sollo", arquivo: "arquivos/estou_aqui_rick_sollo.pdf" }, { titulo: "Eu juro", autor: "Leandro Leonardo Amado Batista", arquivo: "arquivos/eu_juro.pdf" }
+], 
+            
+            'F': [ 
+                { titulo: "Felicidade", autor: "Lupicinio Rodrigues", arquivo: "arquivos/felicidade_lupicinio_rodrigues.pdf" } 
+            ],
+
+            'G': [],
+
+            'H': [
+                { titulo: "Hino ao amor", autor: "Marguerite Monnot", arquivo: "arquivos/hino_ao_amor_marguerite_monnot.pdf" } 
+            ], 
+
+            'I': [], 'J': [], 'K': [], 'L': [], 'M': [], 
+            
+            'N': [
+                { titulo: "Nona Sinfonia", autor: "Beethoven", arquivo: "arquivos/nona_sinfonia_bethoven.pdf" }
+            ],
+            
+            'O': [], 'P': [], 'Q': [], 
+
+            'R': [
+                { titulo: "Romaria", autor: "Renato Teixeira", arquivo: "arquivos/romaria_renato_teixeira.pdf" },
+
+            ], 
+
+            'S': [ { titulo: "Sonho de Icaro", autor: "Pisca", arquivo: "arquivos/sonho_de_icaro.pdf" }
+            ],
+            
+            'T': [{ titulo: "Tá chorando porquê?", autor: "Amanda Wanessa", arquivo: "arquivos/ta_chorando_porque.pdf" },], 'U': [], 
+            
+            'V': [   
+                { titulo: "Voa liberdade", autor: "Jessé", arquivo: "arquivos/voa_liberdade_jesse.pdf" }, 
+                { titulo: "Viverei viverás", autor: "João Batista Ribeiro", arquivo: "arquivos/viverei_viveras.pdf" }      
+            ],
+            
+            'W': [], 'X': [], 'Y': [], 'Z': []
+        };
+
+        // O usuário começa com 5 downloads de exemplo
+        let creditosDisponiveis = 5; 
+        let letraSelecionada = 'A';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            gerarMenuAlfabeto();
+            exibirPartituras(letraSelecionada);
+            atualizarPainelCreditos();
+        });
+
+        function gerarMenuAlfabeto() {
+            const menu = document.getElementById("alfabeto-menu");
+            const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+            
+            letras.forEach(letra => {
+                const botao = document.createElement("button");
+                botao.textContent = letra;
+                botao.classList.add("letra-btn");
+                if (letra === letraSelecionada) botao.classList.add("ativa");
+                
+                botao.onclick = () => {
+                    document.querySelectorAll(".letra-btn").forEach(b => b.classList.remove("ativa"));
+                    botao.classList.add("ativa");
+                    letraSelecionada = letra;
+                    document.getElementById("letra-atual").textContent = letra;
+                    exibirPartituras(letra);
+                };
+                menu.appendChild(botao);
+            });
+        }
+
+        function exibirPartituras(letra) {
+            const container = document.getElementById("container-partituras");
+            container.innerHTML = ""; 
+
+            const musicas = bancoPartituras[letra] || [];
+
+            if (musicas.length === 0) {
+                container.innerHTML = `<div class="sem-musica">Nenhuma partitura cadastrada com a letra ${letra} ainda.</div>`;
+                return;
+            }
+
+            musicas.forEach(musica => {
+                const card = document.createElement("div");
+                card.classList.add("card-partitura");
+
+                const estaBloqueado = creditosDisponiveis <= 0;
+                const textoBotao = estaBloqueado ? "Bloqueado - Renove" : "Baixar Partitura";
+                const classeBotao = estaBloqueado ? "btn-download bloqueado" : "btn-download";
+
+                card.innerHTML = `
+                    <div>
+                        <h3>${musica.titulo}</h3>
+                        <p>Autor: ${musica.autor}</p>
+                    </div>
+                    <button class="${classeBotao}" onclick="tentarBaixar('${musica.titulo}', '${musica.arquivo}')">
+                        ${textoBotao}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function tentarBaixar(titulo, arquivo) {
+            if (creditosDisponiveis <= 0) {
+                alert("Acesso Bloqueado!\n\nVocê já consumiu as partituras do seu pacote.\nPor favor, utilize o botão do PagBank (Pagar com PagSeguro) no topo para renovar seu saldo e liberar novos downloads.");
+                return;
+            }
+
+            creditosDisponiveis--;
+            atualizarPainelCreditos();
+            
+            // EXECUTA O DOWNLOAD REAL DO ARQUIVO PDF NA SUBPASTA
+            const linkProvisorio = document.createElement("a");
+            linkProvisorio.href = arquivo;
+            linkProvisorio.download = titulo + ".pdf"; 
+            document.body.appendChild(linkProvisorio);
+            linkProvisorio.click();
+            document.body.removeChild(linkProvisorio);
+            
+            exibirPartituras(letraSelecionada);
+        }
+
+        function atualizarPainelCreditos() {
+            document.getElementById("contador-creditos").textContent = creditosDisponiveis;
+        }
+    </script>
+</body>
+</html>
